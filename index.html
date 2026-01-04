@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maison Apollo - L'Art du Luxe Contemporain. Collection exclusive haute couture.">
+    <title>MAISON APOLLO | L'Art du Luxe</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <!-- CURSOR -->
+    <div class="cursor-dot"></div>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <span class="loader-letter" style="--i:0">M</span>
+                <span class="loader-letter" style="--i:1">A</span>
+                <span class="loader-letter" style="--i:2">I</span>
+                <span class="loader-letter" style="--i:3">S</span>
+                <span class="loader-letter" style="--i:4">O</span>
+                <span class="loader-letter" style="--i:5">N</span>
+                <span class="loader-letter" style="--i:6">&nbsp;</span>
+                <span class="loader-letter" style="--i:7">A</span>
+                <span class="loader-letter" style="--i:8">P</span>
+                <span class="loader-letter" style="--i:9">O</span>
+                <span class="loader-letter" style="--i:10">L</span>
+                <span class="loader-letter" style="--i:11">L</span>
+                <span class="loader-letter" style="--i:12">O</span>
+            </div>
+            <div class="loader-progress">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="loader-tagline">L'Art du Luxe</p>
+        </div>
+    </div>
+
+    <!-- AMBIENT PARTICLES -->
+    <div class="particles" id="particles"></div>
+
+    <!-- GRAIN TEXTURE -->
+    <div class="grain"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo" onclick="exitBoutique(); window.scrollTo(0,0);" style="cursor: pointer;">APOLLO</div>
+        <div class="nav-cart" onclick="toggleCart()">
+            <i class="ph ph-bag"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main id="main">
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <div class="hero-img" id="hero-img"></div>
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-line"></span>
+                    <span class="badge-text">Collection 2026</span>
+                    <span class="badge-line"></span>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="title-line" data-text="Maison">Maison</span>
+                    <span class="title-line title-accent" data-text="Apollo">Apollo</span>
+                </h1>
+
+                <p class="hero-subtitle">L'Élégance Redéfinie</p>
+
+                <div class="hero-cta">
+                    <button class="cta-btn cta-primary magnetic" onclick="enterBoutique('men')">
+                        <span class="cta-text">Homme</span>
+                        <span class="cta-icon"><i class="ph ph-arrow-right"></i></span>
+                    </button>
+                    <button class="cta-btn cta-secondary magnetic" onclick="enterBoutique('women')">
+                        <span class="cta-text">Femme</span>
+                        <span class="cta-icon"><i class="ph ph-arrow-right"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Side Elements -->
+            <div class="hero-side-left">
+                <span class="side-text">EST. 2026</span>
+            </div>
+            <div class="hero-side-right">
+                <span class="side-text">Paris • Milan • Tokyo</span>
+            </div>
+        </section>
+
+        <!-- BOUTIQUE SECTION -->
+        <section class="boutique hidden" id="boutique">
+            <!-- Injected via JS -->
+        </section>
+
+        <!-- CHECKOUT SECTION -->
+        <section class="checkout hidden" id="checkout">
+            <!-- Injected via JS -->
+        </section>
+
+    </main>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Votre Sélection</h3>
+            <button class="cart-close magnetic" onclick="toggleCart()">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+                <i class="ph ph-bag"></i>
+                <p>Votre sélection est vide</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">0 €</span>
+            </div>
+            <button class="cart-checkout magnetic" onclick="goToCheckout()">
+                Procéder au paiement
+            </button>
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
